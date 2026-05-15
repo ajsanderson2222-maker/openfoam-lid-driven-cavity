@@ -1,0 +1,22 @@
+# OpenFOAM time directories (keep initial conditions)
+[0-9]*/
+[0-9].[0-9]*/
+!0/
+
+# Output
+VTK/
+postProcessing/
+dynamicCode/
+processor*/
+
+# Python
+.venv/
+
+# Claude
+.claude/
+
+# Logs
+log.*
+*.log
+
+.DS_Store

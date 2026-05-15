@@ -1,0 +1,55 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      functions;
+}
+
+// Residuals — convergence monitor
+#includeFunc residuals(name=residuals, p, U)
+
+// Velocity along vertical centreline (x=0.5, varying y) — Ghia u-profile
+verticalCentreline
+{
+    type            sets;
+    libs            ("libsampling.so");
+    writeControl    timeStep;
+    writeInterval   200;
+    interpolationScheme cellPoint;
+    setFormat       raw;
+    sets
+    (
+        vertical
+        {
+            type    uniform;
+            axis    y;
+            start   (0.5 0.0 0.05);
+            end     (0.5 1.0 0.05);
+            nPoints 129;
+        }
+    );
+    fields (U p);
+}
+
+// Velocity along horizontal centreline (y=0.5, varying x) — Ghia v-profile
+horizontalCentreline
+{
+    type            sets;
+    libs            ("libsampling.so");
+    writeControl    timeStep;
+    writeInterval   200;
+    interpolationScheme cellPoint;
+    setFormat       raw;
+    sets
+    (
+        horizontal
+        {
+            type    uniform;
+            axis    x;
+            start   (0.0 0.5 0.05);
+            end     (1.0 0.5 0.05);
+            nPoints 129;
+        }
+    );
+    fields (U p);
+}
